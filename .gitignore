@@ -1,0 +1,50 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+.idea/
+
+# User-specific stuff
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/dictionaries
+.idea/shelf
+
+# Key files & Secrets
+*.jks
+*.keystore
+*.p12
+*.pem
+*.gpg
+*.key
+key.properties
+local.properties
+
+# Flutter / Dart build artifacts
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+ephemeral/
+
+# Android specific
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/app/google-services.json
+
+# Node / Firebase emulator output
+node_modules/
+.firebase/
+firebase-debug.log
+firestore-debug.log
