@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -46,11 +47,42 @@ class AuthService {
     );
   }
 
+  Future<UserCredential?> signInWithGoogle() async {
+    final GoogleSignIn googleSignIn = GoogleSignIn();
+    final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+    if (googleUser == null) return null; // Canceled by user
+
+    final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+    final OAuthCredential credential = GoogleAuthProvider.credential(
+      accessToken: googleAuth.accessToken,
+      idToken: googleAuth.idToken,
+    );
+
+    final cred = await _auth.signInWithCredential(credential);
+
+    if (cred.user != null) {
+      final uid = cred.user!.uid;
+      final doc = await _db.collection('users').doc(uid).get();
+      if (!doc.exists) {
+        await _db.collection('users').doc(uid).set({
+          'name': cred.user!.displayName ?? 'User',
+          'phone': '',
+          'email': cred.user!.email ?? '',
+          'createdAt': FieldValue.serverTimestamp(),
+        });
+      }
+    }
+    return cred;
+  }
+
   Future<void> sendPasswordReset(String email) async {
     await _auth.sendPasswordResetEmail(email: email.trim());
   }
 
   Future<void> signOut() async {
+    try {
+      await GoogleSignIn().signOut();
+    } catch (_) {}
     await _auth.signOut();
   }
 
@@ -58,12 +90,12 @@ class AuthService {
     final user = _auth.currentUser;
     if (user != null) {
       final uid = user.uid;
-      // Delete user document from firestore
       try {
         await _db.collection('users').doc(uid).delete();
-      } catch (_) {
-        // Continue even if firestore delete fails (e.g. permission rules if document doesn't exist)
-      }
+      } catch (_) {}
+      try {
+        await GoogleSignIn().signOut();
+      } catch (_) {}
       await user.delete();
     }
   }
