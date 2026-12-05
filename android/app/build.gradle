@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace "com.scrap.price_app"
-    compileSdk 34
+    compileSdk 36
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
@@ -20,7 +20,7 @@ android {
 
     defaultConfig {
         applicationId "com.scrap.price_app"
-        minSdk 21
+        minSdkVersion flutter.minSdkVersion
         targetSdk 34
         versionCode 1
         versionName "1.0.0"

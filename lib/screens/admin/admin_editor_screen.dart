@@ -108,7 +108,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
           width: double.maxFinite,
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Total items to save: ${_items.length}'),
               if (highlightedItems.isNotEmpty) ...[
@@ -121,7 +121,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Column(
-                    crossAxisAlignment: CrossAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
                         '⚠️ Warning: Rate change > 20%',
@@ -229,7 +229,7 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                         child: Padding(
                           padding: const EdgeInsets.all(12.0),
                           child: Column(
-                            crossAxisAlignment: CrossAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
                                 children: [

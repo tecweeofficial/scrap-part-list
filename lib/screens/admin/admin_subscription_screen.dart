@@ -175,7 +175,7 @@ class _AdminSubscriptionScreenState extends State<AdminSubscriptionScreen> {
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Search card
             Card(
@@ -251,7 +251,7 @@ class _AdminSubscriptionScreenState extends State<AdminSubscriptionScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
-                    crossAxisAlignment: CrossAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
@@ -262,7 +262,7 @@ class _AdminSubscriptionScreenState extends State<AdminSubscriptionScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
-                              crossAxisAlignment: CrossAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   _selectedUser!.name,
@@ -321,7 +321,7 @@ class _AdminSubscriptionScreenState extends State<AdminSubscriptionScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
-                    crossAxisAlignment: CrossAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
                         'Set Subscription Duration:',
@@ -393,7 +393,7 @@ class _AdminSubscriptionScreenState extends State<AdminSubscriptionScreen> {
                             const SizedBox(width: 10),
                             Expanded(
                               child: Column(
-                                crossAxisAlignment: CrossAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   const Text('New Expiry Date:', style: TextStyle(fontSize: 12, color: Colors.grey)),
                                   Text(

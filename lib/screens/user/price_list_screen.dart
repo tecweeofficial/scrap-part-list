@@ -290,7 +290,7 @@ class _PriceListScreenState extends State<PriceListScreen> {
                                 ),
                                 trailing: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAlignment.end,
+                                  crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     Text(
                                       '₹ ${item.price.toStringAsFixed(item.price.truncateToDouble() == item.price ? 0 : 2)}',
