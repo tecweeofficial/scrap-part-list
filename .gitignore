@@ -44,6 +44,9 @@ ephemeral/
 android/app/debug/
 android/app/profile/
 android/app/release/
+android/.gradle/
+.gradle/
+*.hprof
 
 # Node / Firebase emulator output
 node_modules/
