@@ -13,7 +13,7 @@ class AdminSubscriptionScreen extends StatefulWidget {
 class _AdminSubscriptionScreenState extends State<AdminSubscriptionScreen> {
   final PriceRepository _repository = PriceRepository();
 
-  final _phoneController = TextEditingController();
+  final _searchController = TextEditingController();
   bool _isSearching = false;
   List<UserDocument> _searchResults = [];
   UserDocument? _selectedUser;
@@ -24,15 +24,15 @@ class _AdminSubscriptionScreenState extends State<AdminSubscriptionScreen> {
 
   @override
   void dispose() {
-    _phoneController.dispose();
+    _searchController.dispose();
     super.dispose();
   }
 
   Future<void> _handleSearch() async {
-    final phone = _phoneController.text.trim();
-    if (phone.isEmpty) {
+    final query = _searchController.text.trim();
+    if (query.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter phone number to search.')),
+        const SnackBar(content: Text('Please enter phone, email, or name to search.')),
       );
       return;
     }
@@ -44,7 +44,7 @@ class _AdminSubscriptionScreenState extends State<AdminSubscriptionScreen> {
     });
 
     try {
-      final results = await _repository.searchUsersByPhone(phone);
+      final results = await _repository.searchUsers(query);
       setState(() {
         _searchResults = results;
         if (results.isNotEmpty) {
@@ -186,11 +186,11 @@ class _AdminSubscriptionScreenState extends State<AdminSubscriptionScreen> {
                   children: [
                     Expanded(
                       child: TextField(
-                        controller: _phoneController,
-                        keyboardType: TextInputType.phone,
+                        controller: _searchController,
+                        keyboardType: TextInputType.text,
                         decoration: const InputDecoration(
-                          labelText: 'Search User Phone Number',
-                          prefixIcon: Icon(Icons.phone),
+                          labelText: 'Search by Phone, Email, or Name',
+                          prefixIcon: Icon(Icons.search),
                           border: OutlineInputBorder(),
                           isDense: true,
                         ),
@@ -287,7 +287,7 @@ class _AdminSubscriptionScreenState extends State<AdminSubscriptionScreen> {
                         children: [
                           const Text('Phone:'),
                           Text(
-                            _selectedUser!.phone,
+                            _selectedUser!.phone.isNotEmpty ? _selectedUser!.phone : 'N/A',
                             style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
                         ],
@@ -393,7 +393,7 @@ class _AdminSubscriptionScreenState extends State<AdminSubscriptionScreen> {
                             const SizedBox(width: 10),
                             Expanded(
                               child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAlignment.start,
                                 children: [
                                   const Text('New Expiry Date:', style: TextStyle(fontSize: 12, color: Colors.grey)),
                                   Text(
@@ -446,7 +446,7 @@ class _AdminSubscriptionScreenState extends State<AdminSubscriptionScreen> {
                 child: Padding(
                   padding: EdgeInsets.all(32.0),
                   child: Text(
-                    'Search for a user by 10-digit phone number to manage subscription.',
+                    'Search for a user by Phone, Email, or Name to manage subscription.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.grey, fontSize: 15),
                   ),

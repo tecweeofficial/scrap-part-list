@@ -204,17 +204,59 @@ class PriceRepository {
     });
   }
 
-  Future<List<UserDocument>> searchUsersByPhone(String phone) async {
-    final cleanPhone = phone.trim();
-    final querySnap = await _db
-        .collection('users')
-        .where('phone', isEqualTo: cleanPhone)
-        .limit(10)
-        .get();
+  Future<List<UserDocument>> searchUsersByPhone(String query) async {
+    return searchUsers(query);
+  }
 
-    return querySnap.docs
-        .map((d) => UserDocument.fromMap(d.id, d.data()))
-        .toList();
+  Future<List<UserDocument>> searchUsers(String query) async {
+    final cleanQuery = query.trim();
+    if (cleanQuery.isEmpty) return [];
+
+    final Map<String, UserDocument> resultsMap = {};
+
+    // 1. Search by phone
+    try {
+      final phoneSnap = await _db
+          .collection('users')
+          .where('phone', isEqualTo: cleanQuery)
+          .limit(10)
+          .get();
+      for (var d in phoneSnap.docs) {
+        resultsMap[d.id] = UserDocument.fromMap(d.id, d.data());
+      }
+    } catch (_) {}
+
+    // 2. Search by email
+    try {
+      final emailSnap = await _db
+          .collection('users')
+          .where('email', isEqualTo: cleanQuery.toLowerCase())
+          .limit(10)
+          .get();
+      for (var d in emailSnap.docs) {
+        resultsMap[d.id] = UserDocument.fromMap(d.id, d.data());
+      }
+    } catch (_) {}
+
+    // 3. Fallback: Recent users matching name or email or phone
+    try {
+      final recentSnap = await _db
+          .collection('users')
+          .orderBy('createdAt', descending: true)
+          .limit(30)
+          .get();
+      for (var d in recentSnap.docs) {
+        final user = UserDocument.fromMap(d.id, d.data());
+        final matchName = user.name.toLowerCase().contains(cleanQuery.toLowerCase());
+        final matchEmail = user.email.toLowerCase().contains(cleanQuery.toLowerCase());
+        final matchPhone = user.phone.contains(cleanQuery);
+        if (matchName || matchEmail || matchPhone) {
+          resultsMap[d.id] = user;
+        }
+      }
+    } catch (_) {}
+
+    return resultsMap.values.toList();
   }
 
   Future<void> activateUserSubscription({
