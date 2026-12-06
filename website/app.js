@@ -2,9 +2,9 @@
 // Option 1 (Recommended for GitHub Pages): Upload app-release.apk to GitHub Releases.
 // Option 2 (Self-hosted / local server): './downloads/app-release.apk'
 const APK_DOWNLOAD_URL =
-  'https://github.com/tecweeofficial/scrap-part-list/releases/latest/download/app-release.apk';
+  'https://github.com/tecweeofficial/scrap-part-list/releases/download/scrap-part-list/app-release.apk';
 const RELEASES_PAGE_URL =
-  'https://github.com/tecweeofficial/scrap-part-list/releases';
+  'https://github.com/tecweeofficial/scrap-part-list/releases/tag/scrap-part-list';
 
 // Sample items shown in the interactive phone UI preview
 const SAMPLE_RATES = [
