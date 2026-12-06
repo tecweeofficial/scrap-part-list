@@ -17,7 +17,7 @@
 .idea/dictionaries
 .idea/shelf
 
-# Key files & Secrets
+# Key files, Secrets & Firebase Configs
 *.jks
 *.keystore
 *.p12
@@ -26,6 +26,9 @@
 *.key
 key.properties
 local.properties
+google-services.json
+**/google-services.json
+*.env
 
 # Flutter / Dart build artifacts
 .dart_tool/
@@ -41,7 +44,6 @@ ephemeral/
 android/app/debug/
 android/app/profile/
 android/app/release/
-android/app/google-services.json
 
 # Node / Firebase emulator output
 node_modules/
