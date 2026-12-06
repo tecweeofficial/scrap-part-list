@@ -393,7 +393,7 @@ class _AdminSubscriptionScreenState extends State<AdminSubscriptionScreen> {
                             const SizedBox(width: 10),
                             Expanded(
                               child: Column(
-                                crossAxisAlignment: CrossAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   const Text('New Expiry Date:', style: TextStyle(fontSize: 12, color: Colors.grey)),
                                   Text(
