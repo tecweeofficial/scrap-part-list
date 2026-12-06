@@ -27,19 +27,22 @@ class PriceRepository {
 
   Future<bool> checkIsAdmin(String uid) async {
     try {
-      final doc = await _db.collection('admins').doc(uid).get(const GetOptions(source: Source.server));
+      final doc = await _db.collection('admins').doc(uid).get();
+      print('DEBUG checkIsAdmin UID: $uid | doc.exists: ${doc.exists}');
       return doc.exists;
-    } catch (_) {
+    } catch (e) {
+      print('DEBUG checkIsAdmin Error: $e');
       return false;
     }
   }
 
   Future<UserDocument?> getUserDocument(String uid) async {
     try {
-      final doc = await _db.collection('users').doc(uid).get(const GetOptions(source: Source.server));
+      final doc = await _db.collection('users').doc(uid).get();
       if (!doc.exists || doc.data() == null) return null;
       return UserDocument.fromMap(uid, doc.data()!);
-    } catch (_) {
+    } catch (e) {
+      print('DEBUG getUserDocument Error: $e');
       return null;
     }
   }
@@ -118,7 +121,7 @@ class PriceRepository {
       final priceDoc = await _db
           .collection('prices')
           .doc('today')
-          .get(const GetOptions(source: Source.server));
+          .get();
 
       if (!priceDoc.exists || priceDoc.data() == null) {
         return PriceRepositoryResult(
@@ -183,7 +186,7 @@ class PriceRepository {
     final priceDoc = await _db
         .collection('prices')
         .doc('today')
-        .get(const GetOptions(source: Source.server));
+        .get();
 
     if (!priceDoc.exists || priceDoc.data() == null) return [];
     final data = priceDoc.data()!;
@@ -207,7 +210,7 @@ class PriceRepository {
         .collection('users')
         .where('phone', isEqualTo: cleanPhone)
         .limit(10)
-        .get(const GetOptions(source: Source.server));
+        .get();
 
     return querySnap.docs
         .map((d) => UserDocument.fromMap(d.id, d.data()))
