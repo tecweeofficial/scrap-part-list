@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../models/price_item.dart';
 import '../../services/price_repository.dart';
+import '../../services/storage_service.dart';
 
 class AdminEditorScreen extends StatefulWidget {
   const AdminEditorScreen({super.key});
@@ -11,6 +13,7 @@ class AdminEditorScreen extends StatefulWidget {
 
 class _AdminEditorScreenState extends State<AdminEditorScreen> {
   final PriceRepository _repository = PriceRepository();
+  final StorageService _storageService = StorageService();
 
   bool _isLoading = true;
   bool _isSaving = false;
@@ -67,6 +70,57 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
     setState(() {
       _items.removeAt(index);
     });
+  }
+
+  Future<void> _pickAndUploadImage(int index) async {
+    final item = _items[index];
+
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Wrap(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.camera_alt),
+              title: const Text('Take Photo with Camera'),
+              onTap: () => Navigator.pop(ctx, ImageSource.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library),
+              title: const Text('Choose from Gallery'),
+              onTap: () => Navigator.pop(ctx, ImageSource.gallery),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (source == null) return;
+
+    final imageFile = await _storageService.pickImage(source);
+    if (imageFile == null) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Uploading item photo...')),
+    );
+
+    final imageUrl = await _storageService.uploadItemImage(
+      itemId: item.id,
+      imageFile: imageFile,
+    );
+
+    if (imageUrl != null && mounted) {
+      setState(() {
+        _items[index] = item.copyWith(imageUrl: imageUrl);
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Photo uploaded successfully!')),
+      );
+    } else if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Failed to upload photo.')),
+      );
+    }
   }
 
   bool _isChangedByMoreThan20Percent(PriceItem newItem) {
@@ -233,6 +287,36 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             children: [
                               Row(
                                 children: [
+                                  // Photo thumbnail button
+                                  GestureDetector(
+                                    onTap: () => _pickAndUploadImage(index),
+                                    child: Container(
+                                      width: 50,
+                                      height: 50,
+                                      decoration: BoxDecoration(
+                                        color: Colors.blue.shade50,
+                                        borderRadius: BorderRadius.circular(8),
+                                        border: Border.all(color: const Color(0xFF1E3A8A), width: 1),
+                                      ),
+                                      child: item.imageUrl != null && item.imageUrl!.isNotEmpty
+                                          ? ClipRRect(
+                                              borderRadius: BorderRadius.circular(8),
+                                              child: Image.network(
+                                                item.imageUrl!,
+                                                fit: BoxFit.cover,
+                                                errorBuilder: (_, __, ___) => const Icon(Icons.add_a_photo, size: 24, color: Color(0xFF1E3A8A)),
+                                              ),
+                                            )
+                                          : const Column(
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                                Icon(Icons.add_a_photo, size: 20, color: Color(0xFF1E3A8A)),
+                                                Text('Photo', style: TextStyle(fontSize: 10, color: Color(0xFF1E3A8A))),
+                                              ],
+                                            ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
                                   Expanded(
                                     child: TextFormField(
                                       initialValue: item.name,
