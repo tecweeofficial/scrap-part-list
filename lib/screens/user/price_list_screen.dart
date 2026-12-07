@@ -274,29 +274,43 @@ class _PriceListScreenState extends State<PriceListScreen> {
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: ListTile(
-                                leading: Container(
-                                  width: 48,
-                                  height: 48,
-                                  decoration: BoxDecoration(
-                                    color: Colors.blue.shade50,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: item.imageUrl != null && item.imageUrl!.isNotEmpty
-                                      ? ClipRRect(
-                                          borderRadius: BorderRadius.circular(8),
-                                          child: Image.network(
-                                            item.imageUrl!,
-                                            fit: BoxFit.cover,
-                                            errorBuilder: (_, __, ___) => const Icon(
+                                leading: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      '#${index + 1}',
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 13,
+                                        color: Color(0xFF1E3A8A),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Container(
+                                      width: 44,
+                                      height: 44,
+                                      decoration: BoxDecoration(
+                                        color: Colors.blue.shade50,
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: item.imageUrl != null && item.imageUrl!.isNotEmpty
+                                          ? ClipRRect(
+                                              borderRadius: BorderRadius.circular(8),
+                                              child: Image.network(
+                                                item.imageUrl!,
+                                                fit: BoxFit.cover,
+                                                errorBuilder: (_, __, ___) => const Icon(
+                                                  Icons.inventory_2_outlined,
+                                                  color: Color(0xFF1E3A8A),
+                                                ),
+                                              ),
+                                            )
+                                          : const Icon(
                                               Icons.inventory_2_outlined,
                                               color: Color(0xFF1E3A8A),
                                             ),
-                                          ),
-                                        )
-                                      : const Icon(
-                                          Icons.inventory_2_outlined,
-                                          color: Color(0xFF1E3A8A),
-                                        ),
+                                    ),
+                                  ],
                                 ),
                                 title: Text(
                                   item.name,

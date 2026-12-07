@@ -287,12 +287,30 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                             children: [
                               Row(
                                 children: [
+                                  // Automatic Serial Number Badge
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFF1E3A8A),
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                    child: Text(
+                                      '#${index + 1}',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+
                                   // Photo thumbnail button
                                   GestureDetector(
                                     onTap: () => _pickAndUploadImage(index),
                                     child: Container(
-                                      width: 50,
-                                      height: 50,
+                                      width: 48,
+                                      height: 48,
                                       decoration: BoxDecoration(
                                         color: Colors.blue.shade50,
                                         borderRadius: BorderRadius.circular(8),
@@ -310,8 +328,8 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                           : const Column(
                                               mainAxisAlignment: MainAxisAlignment.center,
                                               children: [
-                                                Icon(Icons.add_a_photo, size: 20, color: Color(0xFF1E3A8A)),
-                                                Text('Photo', style: TextStyle(fontSize: 10, color: Color(0xFF1E3A8A))),
+                                                Icon(Icons.add_a_photo, size: 18, color: Color(0xFF1E3A8A)),
+                                                Text('Photo', style: TextStyle(fontSize: 9, color: Color(0xFF1E3A8A))),
                                               ],
                                             ),
                                     ),
