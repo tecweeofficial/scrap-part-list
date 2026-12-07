@@ -1,50 +1,621 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scrap Price App - Download Latest Android APK</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scrap Price App — Daily Scrap Part Rates &amp; Dealer Platform for Android</title>
+  <meta name="description" content="Download Scrap Price App (Android APK) for daily updated scrap part rates, instant search, category filters, smart 3-slot offline caching, item photos, and built-in admin controls." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="logo-box">♻️</div>
-            <h1>Scrap Price App</h1>
-            <p class="subtitle">Roz ke Scrap Rates & Subscriptions Manage Karein</p>
-        </header>
-
-        <main>
-            <div class="card">
-                <h2>📱 Download Official Android App</h2>
-                <p>Naye rates, search filters, aur photo catalog ke saath latest APK download karein.</p>
-
-                <a href="https://github.com/tecweeofficial/scrap-part-list/releases/latest/download/app-release.apk" class="download-btn">
-                    📥 Download APK (Latest Version)
-                </a>
-
-                <div class="info-badge">
-                    <span>✅ Version: 1.0.0</span>
-                    <span>🛡️ Virus Free & Verified</span>
-                    <span>⚡ Fast Direct Download</span>
-                </div>
-            </div>
-
-            <div class="features">
-                <h3>🚀 Mukhya Features:</h3>
-                <ul>
-                    <li>📊 Roz ke Live Scrap Rates (Taamba, Loha, Pital, Plastic)</li>
-                    <li>🔍 Smart Search bar aur Category Filters</li>
-                    <li>🖼️ Real Item Photos Catalog</li>
-                    <li>⚡ 3 Daily Automatic Slot Cache Updates (9 AM, 1 PM, 5 PM)</li>
-                    <li>👤 Admin Panel: Rate Editor & Subscription Manager</li>
-                </ul>
-            </div>
-        </main>
-
-        <footer>
-            <p>© 2026 Scrap Price App • Powered by Tecwee</p>
-        </footer>
+  <!-- Top Sample Rate Ticker -->
+  <div class="ticker-bar" aria-label="Sample scrap rate highlights">
+    <div class="ticker-label" data-i18n="ticker_label">SAMPLE RATES</div>
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="tickerTrack"></div>
     </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Scrap Price App</strong>
+          <small>v1.0.0 • Android APK</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#preview" data-i18n="nav_preview">App Demo</a>
+        <a href="#categories" data-i18n="nav_categories">Categories</a>
+        <a href="#roles" data-i18n="nav_roles">User &amp; Admin</a>
+        <a href="#calculator" data-i18n="nav_calc">Calculator</a>
+        <a href="#plans" data-i18n="nav_plans">Access Plans</a>
+        <a href="#install" data-i18n="nav_install">Install</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">
+          EN / हिं
+        </button>
+        <a href="#download" class="btn btn-primary btn-sm" data-download-trigger data-i18n="nav_download">Download APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="download">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            <span data-i18n="hero_badge">Android Release v1.0.0 • Direct GitHub APK Live</span>
+          </div>
+
+          <h1 data-i18n="hero_title">
+            Daily Scrap Part Rates, <span class="highlight">Right on Your Phone.</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Check updated copper, brass, iron, aluminium, and scrap part rates in seconds. Built for scrap dealers, buyers, and yard owners with instant search, item photo previews, and offline-ready smart caching.
+          </p>
+
+          <div class="cta-row">
+            <a id="primaryDownloadBtn" href="#" class="btn btn-primary btn-lg btn-pulse" data-download-trigger>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span data-i18n="hero_cta_download">Download Android APK</span>
+            </a>
+
+            <button id="copyLinkBtn" type="button" class="btn btn-outline btn-lg">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span data-i18n="hero_cta_copy">Copy APK Link</span>
+            </button>
+
+            <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg" aria-label="Share on WhatsApp">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span data-i18n="hero_cta_share">Share</span>
+            </a>
+          </div>
+
+          <div class="meta-pills">
+            <div class="meta-pill">
+              <span class="meta-label" data-i18n="meta_version_lbl">Version</span>
+              <span class="meta-val">1.0.0 (Build 1)</span>
+            </div>
+            <div class="meta-pill">
+              <span class="meta-label" data-i18n="meta_size_lbl">APK Size</span>
+              <span class="meta-val">50.8 MB</span>
+            </div>
+            <div class="meta-pill">
+              <span class="meta-label" data-i18n="meta_pkg_lbl">Package</span>
+              <span class="meta-val mono">com.scrap.price_app</span>
+            </div>
+            <div class="meta-pill">
+              <span class="meta-label" data-i18n="meta_slot_lbl">Current Slot</span>
+              <span class="meta-val" id="liveSlotBadge">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive App Simulator Phone Mockup -->
+        <div class="hero-mockup reveal" id="preview">
+          <div class="phone-stage" id="phoneStage">
+            <div class="phone-frame" id="phoneFrame" aria-label="Interactive Scrap Price App simulator">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="app-topbar">
+                  <div>
+                    <span class="app-title">Scrap Prices</span>
+                    <span class="app-sub-pill" id="phoneModePill">Subscriber Active</span>
+                  </div>
+                  <div class="app-topbar-actions">
+                    <button id="phoneRefreshBtn" class="app-icon-btn" type="button" title="Simulate manual refresh">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10" />
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                      </svg>
+                    </button>
+                    <button id="phoneProfileBtn" class="app-icon-btn" type="button" title="Toggle Active / Inactive state">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="phone-tabs" role="tablist" aria-label="App screen simulator tabs">
+                  <button class="phone-tab active" data-tab="rates" type="button" data-i18n="tab_rates">Rates</button>
+                  <button class="phone-tab" data-tab="slots" type="button" data-i18n="tab_slots">Cache Slots</button>
+                  <button class="phone-tab" data-tab="access" type="button" data-i18n="tab_access">Access View</button>
+                </div>
+
+                <div class="phone-panel" id="panel-rates">
+                  <div class="app-updated-bar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    <span id="phoneUpdatedText">Last Updated: Today, 09:15 AM</span>
+                  </div>
+
+                  <div class="app-search-row">
+                    <input
+                      id="previewSearch"
+                      type="search"
+                      placeholder="Search scrap item..."
+                      aria-label="Search sample scrap item"
+                    />
+                    <button id="sortToggleBtn" class="sort-btn" type="button" title="Sort items">
+                      ⇅ <span id="sortLabel">Default</span>
+                    </button>
+                  </div>
+
+                  <div class="app-chips" id="previewChips" role="tablist" aria-label="Category filter">
+                    <button class="chip active" data-cat="All" type="button">All</button>
+                    <button class="chip" data-cat="Copper" type="button">Copper</button>
+                    <button class="chip" data-cat="Brass" type="button">Brass</button>
+                    <button class="chip" data-cat="Iron" type="button">Iron</button>
+                    <button class="chip" data-cat="Aluminium" type="button">Aluminium</button>
+                    <button class="chip" data-cat="Plastic" type="button">Plastic</button>
+                  </div>
+
+                  <div class="app-list" id="previewList"></div>
+
+                  <div class="phone-toast" id="phoneToast" hidden></div>
+                </div>
+
+                <div class="phone-panel" id="panel-slots" hidden>
+                  <div class="slot-panel-body">
+                    <p class="slot-intro" data-i18n="slot_intro">
+                      Smart caching fetches once per slot to keep data super fast &amp; light on mobile data:
+                    </p>
+                    <div class="slot-cards" id="slotCards"></div>
+                    <div class="slot-clock-box">
+                      <span data-i18n="slot_local_lbl">Your Local Time:</span>
+                      <strong id="localTimeReadout" class="mono">--:--</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="phone-panel" id="panel-access" hidden>
+                  <div class="access-panel-body">
+                    <div class="access-toggle-row">
+                      <button class="access-pill active" data-sub="active" type="button" data-i18n="sub_btn_active">Active User</button>
+                      <button class="access-pill" data-sub="inactive" type="button" data-i18n="sub_btn_inactive">Inactive User</button>
+                    </div>
+                    <div id="accessPreviewBox" class="access-card"></div>
+                  </div>
+                </div>
+
+                <div class="app-demo-caption" data-i18n="preview_caption">
+                  Tap any item to calculate weight value • Sample UI preview
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Metrics Bar -->
+    <section class="stats-band">
+      <div class="container stats-grid">
+        <div class="stat-box reveal">
+          <strong>3 Slots / Day</strong>
+          <span data-i18n="stat_1">Smart India-time rate sync</span>
+        </div>
+        <div class="stat-box reveal">
+          <strong>24 Hours</strong>
+          <span data-i18n="stat_2">Offline cached rate viewing</span>
+        </div>
+        <div class="stat-box reveal">
+          <strong>5+ Units</strong>
+          <span data-i18n="stat_3">kg, gram, quintal, ton, piece</span>
+        </div>
+        <div class="stat-box reveal">
+          <strong>100% Verified</strong>
+          <span data-i18n="stat_4">Server-protected rate access</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scrap Categories Browser Section -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="cat_tag">Supported Materials</span>
+          <h2 data-i18n="cat_title">Explore Scrap Categories Tracked in the App</h2>
+          <p data-i18n="cat_subtitle">Click any category card below to preview matching sample rates inside the phone simulator.</p>
+        </div>
+
+        <div class="cat-grid">
+          <button type="button" class="cat-card reveal" data-jump-cat="Copper">
+            <div class="cat-emoji">Cu</div>
+            <h3 data-i18n="c1_title">Copper &amp; Winding</h3>
+            <p data-i18n="c1_desc">Armature wire, super enameled copper, burnt wire, and motor coils.</p>
+            <span class="cat-link" data-i18n="cat_cta">Filter Copper →</span>
+          </button>
+
+          <button type="button" class="cat-card reveal" data-jump-cat="Brass">
+            <div class="cat-emoji">Br</div>
+            <h3 data-i18n="c2_title">Brass &amp; Hardware</h3>
+            <p data-i18n="c2_desc">Yellow brass, radiator cores, honey brass, and plumbing fittings.</p>
+            <span class="cat-link" data-i18n="cat_cta2">Filter Brass →</span>
+          </button>
+
+          <button type="button" class="cat-card reveal" data-jump-cat="Iron">
+            <div class="cat-emoji">Fe</div>
+            <h3 data-i18n="c3_title">Iron &amp; Heavy Steel</h3>
+            <p data-i18n="c3_desc">HMS iron, cast iron engine blocks, MS turning, and structural scrap.</p>
+            <span class="cat-link" data-i18n="cat_cta3">Filter Iron →</span>
+          </button>
+
+          <button type="button" class="cat-card reveal" data-jump-cat="Aluminium">
+            <div class="cat-emoji">Al</div>
+            <h3 data-i18n="c4_title">Aluminium &amp; Cast</h3>
+            <p data-i18n="c4_desc">Purja, extrusion sections, tension wire, and clean utensil scrap.</p>
+            <span class="cat-link" data-i18n="cat_cta4">Filter Aluminium →</span>
+          </button>
+
+          <button type="button" class="cat-card reveal" data-jump-cat="Plastic">
+            <div class="cat-emoji">Pl</div>
+            <h3 data-i18n="c5_title">Plastic &amp; Cable</h3>
+            <p data-i18n="c5_desc">PVC cable coating, HDPE drums, industrial granules, and casings.</p>
+            <span class="cat-link" data-i18n="cat_cta5">Filter Plastic →</span>
+          </button>
+
+          <button type="button" class="cat-card reveal" data-jump-cat="All">
+            <div class="cat-emoji">★</div>
+            <h3 data-i18n="c6_title">Custom Units &amp; Parts</h3>
+            <p data-i18n="c6_desc">Support for kg, gram, quintal, ton, piece, and custom dealer units.</p>
+            <span class="cat-link" data-i18n="cat_cta6">View All Items →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- User vs Admin Role Showcase -->
+    <section class="section section-alt" id="roles">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="role_tag">Two Experiences, One App</span>
+          <h2 data-i18n="role_title">Built for Both Subscribers &amp; Yard Admins</h2>
+          <p data-i18n="role_subtitle">Switch tabs to see how buyers view daily prices and how admins manage the entire business from one app.</p>
+        </div>
+
+        <div class="role-switch-wrap reveal">
+          <button type="button" class="role-tab active" data-role="user" data-i18n="role_btn_user">For Dealers &amp; Users</button>
+          <button type="button" class="role-tab" data-role="admin" data-i18n="role_btn_admin">For Admin &amp; Owner</button>
+        </div>
+
+        <div class="role-stage reveal" id="roleStage"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Scrap Lot Value Calculator Section -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="calc-shell reveal">
+          <div class="calc-info">
+            <span class="section-tag" data-i18n="calc_tag">Try Interactive Demo</span>
+            <h2 data-i18n="calc_title">Instant Scrap Value Estimator</h2>
+            <p data-i18n="calc_desc">
+              Select a sample material and slide the weight to estimate total scrap value instantly. Inside the Android app, you get your dealer's live daily updated rate list.
+            </p>
+            <div class="calc-quick-presets">
+              <span class="preset-label" data-i18n="calc_presets_lbl">Quick weights:</span>
+              <button type="button" class="preset-btn" data-weight="10">10 kg</button>
+              <button type="button" class="preset-btn active" data-weight="50">50 kg</button>
+              <button type="button" class="preset-btn" data-weight="100">1 Quintal</button>
+              <button type="button" class="preset-btn" data-weight="500">500 kg</button>
+            </div>
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-field">
+              <label for="calcItemSelect" data-i18n="calc_item_lbl">Select Sample Material</label>
+              <select id="calcItemSelect"></select>
+            </div>
+
+            <div class="calc-field">
+              <div class="calc-weight-head">
+                <label for="calcWeightRange" data-i18n="calc_weight_lbl">Weight (kg)</label>
+                <div class="calc-weight-input-wrap">
+                  <input id="calcWeightInput" type="number" min="1" max="5000" value="50" aria-label="Weight in kg" />
+                  <span>kg</span>
+                </div>
+              </div>
+              <input id="calcWeightRange" type="range" min="1" max="500" value="50" />
+            </div>
+
+            <div class="calc-result-box">
+              <div>
+                <span class="calc-res-lbl" data-i18n="calc_est_lbl">Estimated Sample Total</span>
+                <div class="calc-res-val" id="calcTotalOutput">₹39,250</div>
+              </div>
+              <div class="calc-rate-badge" id="calcRateBadge">₹785 / kg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features Grid -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="feat_tag">Why Scrap Price App</span>
+          <h2 data-i18n="feat_title">Built for Fast, Reliable Daily Rate Checks</h2>
+          <p data-i18n="feat_subtitle">Designed for scrap dealers, yards, and subscribers who need accurate rates without clutter.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">₹</div>
+            <h3 data-i18n="f1_title">Daily Updated Rates</h3>
+            <p data-i18n="f1_desc">Clear item names, prices, photos, and units (kg, gram, quintal, ton, piece) with exact update timestamps.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">⌕</div>
+            <h3 data-i18n="f2_title">Instant Search &amp; Filters</h3>
+            <p data-i18n="f2_desc">Filter by scrap category or search any part name instantly on your device with zero lag.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">⚡</div>
+            <h3 data-i18n="f3_title">Smart 3-Slot Caching</h3>
+            <p data-i18n="f3_desc">Automatic smart sync across 3 daily slots (9 AM, 1 PM, 5 PM) plus offline access to saved rates for up to 24 hours.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">G</div>
+            <h3 data-i18n="f4_title">Google &amp; Email Sign-In</h3>
+            <p data-i18n="f4_desc">Sign in once with Google or Email/Password. Your session stays remembered so you open straight into rates.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">✓</div>
+            <h3 data-i18n="f5_title">Verified Subscription Access</h3>
+            <p data-i18n="f5_desc">Server-side Firestore security ensures only active subscribers receive rates, with one-tap refresh.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">⚙</div>
+            <h3 data-i18n="f6_title">Built-in Admin Controls</h3>
+            <p data-i18n="f6_desc">Admins can add/edit rates with item photos and &gt;20% change alerts, and activate subscriptions by phone, email, or name.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscription / Access Plans Section -->
+    <section class="section" id="plans">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="plan_tag">Access &amp; Activation</span>
+          <h2 data-i18n="plan_title">Simple Admin-Activated Access Plans</h2>
+          <p data-i18n="plan_subtitle">Download and create your account for free. Subscriptions are activated directly by the admin — no hidden in-app checkout.</p>
+        </div>
+
+        <div class="plans-grid">
+          <div class="plan-card reveal">
+            <div class="plan-head">
+              <h3 data-i18n="p1_title">Monthly Access</h3>
+              <span class="plan-badge" data-i18n="p1_badge">30 Days</span>
+            </div>
+            <p class="plan-desc" data-i18n="p1_desc">Great for individual buyers and mechanics checking daily metal &amp; scrap part rates.</p>
+            <ul class="plan-list">
+              <li data-i18n="p_feat_1">All daily updated scrap rates</li>
+              <li data-i18n="p_feat_2">Item photo previews &amp; search</li>
+              <li data-i18n="p_feat_3">24-hour offline cached list</li>
+            </ul>
+            <a href="#download" class="btn btn-outline btn-sm" data-download-trigger data-i18n="plan_cta">Download &amp; Sign Up</a>
+          </div>
+
+          <div class="plan-card plan-featured reveal">
+            <div class="plan-head">
+              <h3 data-i18n="p2_title">Annual Yard Plan</h3>
+              <span class="plan-badge featured" data-i18n="p2_badge">365 Days • Best Value</span>
+            </div>
+            <p class="plan-desc" data-i18n="p2_desc">Ideal for active scrap dealers and regular traders needing uninterrupted year-round access.</p>
+            <ul class="plan-list">
+              <li data-i18n="p2_feat_1">Full year uninterrupted access</li>
+              <li data-i18n="p2_feat_2">Auto-extension from expiry date</li>
+              <li data-i18n="p2_feat_3">Priority manual refresh (30 min)</li>
+            </ul>
+            <a href="#download" class="btn btn-primary btn-sm" data-download-trigger data-i18n="plan_cta2">Download APK Now</a>
+          </div>
+
+          <div class="plan-card reveal">
+            <div class="plan-head">
+              <h3 data-i18n="p3_title">Custom Duration</h3>
+              <span class="plan-badge" data-i18n="p3_badge">Flexible</span>
+            </div>
+            <p class="plan-desc" data-i18n="p3_desc">Custom validity dates set directly by the admin for bulk teams or trial users.</p>
+            <ul class="plan-list">
+              <li data-i18n="p3_feat_1">Custom expiry date activation</li>
+              <li data-i18n="p3_feat_2">Lookup by phone, email, or name</li>
+              <li data-i18n="p3_feat_3">Instant activation &amp; renewal</li>
+            </ul>
+            <a href="#install" class="btn btn-outline btn-sm" data-i18n="plan_cta3">See Setup Steps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Steps Section with Interactive Checklist -->
+    <section class="section section-alt" id="install">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="inst_tag">Quick Setup</span>
+          <h2 data-i18n="inst_title">How to Download &amp; Install on Android</h2>
+          <p data-i18n="inst_subtitle">Click each step as you complete it — takes under 2 minutes.</p>
+        </div>
+
+        <div class="install-progress-wrap reveal">
+          <div class="install-progress-text">
+            <span data-i18n="inst_progress_lbl">Setup Progress:</span>
+            <strong id="installProgressCount">0 / 3</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="installProgressBar"></div>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <label class="step-card step-checkable reveal">
+            <input type="checkbox" class="step-checkbox" />
+            <div class="step-top">
+              <div class="step-num">01</div>
+              <span class="step-tick" aria-hidden="true">✓</span>
+            </div>
+            <h3 data-i18n="s1_title">Download the APK</h3>
+            <p data-i18n="s1_desc">Tap the "Download Android APK" button to download <span class="mono">app-release.apk</span> (v1.0.0) directly from GitHub Releases.</p>
+          </label>
+
+          <label class="step-card step-checkable reveal">
+            <input type="checkbox" class="step-checkbox" />
+            <div class="step-top">
+              <div class="step-num">02</div>
+              <span class="step-tick" aria-hidden="true">✓</span>
+            </div>
+            <h3 data-i18n="s2_title">Allow Unknown Apps</h3>
+            <p data-i18n="s2_desc">Open the downloaded file. If Android asks, tap <strong>Settings</strong> → enable <strong>Allow from this source</strong>, then tap <strong>Install</strong>.</p>
+          </label>
+
+          <label class="step-card step-checkable reveal">
+            <input type="checkbox" class="step-checkbox" />
+            <div class="step-top">
+              <div class="step-num">03</div>
+              <span class="step-tick" aria-hidden="true">✓</span>
+            </div>
+            <h3 data-i18n="s3_title">Sign In &amp; Activate</h3>
+            <p data-i18n="s3_desc">Sign in with Google or create an account with your phone number. Once the admin activates your plan, tap <strong>Refresh</strong> to view live rates.</p>
+          </label>
+        </div>
+
+        <div class="download-banner reveal">
+          <div>
+            <h3 data-i18n="banner_title">Ready to check today's scrap rates?</h3>
+            <p data-i18n="banner_desc">Download Scrap Price App v1.0.0 (50.8 MB) directly for Android.</p>
+          </div>
+          <a href="#" class="btn btn-amber btn-lg" data-download-trigger>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span data-i18n="banner_cta">Download APK (50.8 MB)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <span class="section-tag">FAQ</span>
+          <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary data-i18n="q1">How do I activate my subscription after installing?</summary>
+            <p data-i18n="a1">After signing up in the app with your name, phone number, and email (or Google Sign-In), share your registered phone number with the admin. Once activated, tap the Refresh button on the inactive screen to load daily rates.</p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary data-i18n="q2">Does the app work when internet is slow or offline?</summary>
+            <p data-i18n="a2">Yes. Once rates are fetched for the current slot, they are cached on your phone so search, category filtering, and viewing work smoothly offline for up to 24 hours (within active subscription validity).</p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary data-i18n="q3">When do daily scrap rates update?</summary>
+            <p data-i18n="a3">Rates are updated by the admin daily (typically from 9:00 AM onwards) and synced across 3 smart daily slots (9:00–13:00, 13:00–17:00, 17:00–9:00), with a manual refresh option every 30 minutes.</p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary data-i18n="q4">Can I see item photos and delete my account if needed?</summary>
+            <p data-i18n="a4">Yes. Items can include attached photo previews uploaded by the admin, and users can manage their profile or delete their account directly from the Profile screen.</p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary data-i18n="q5">Is it safe to install the APK directly?</summary>
+            <p data-i18n="a5">Yes, only download from this official page / GitHub Release. Android shows a standard "Install unknown apps" prompt for any app installed outside Google Play.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Expanded Multi-Column Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>Scrap Price App</strong>
+        <p data-i18n="footer_sub">Official Android distribution portal for daily scrap part rates, smart offline caching, and admin rate management.</p>
+        <span class="footer-pkg mono">com.scrap.price_app • v1.0.0 (50.8 MB)</span>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer_col_nav">Explore</h4>
+        <a href="#preview" data-i18n="nav_preview">App Demo</a>
+        <a href="#categories" data-i18n="nav_categories">Categories</a>
+        <a href="#roles" data-i18n="nav_roles">User &amp; Admin</a>
+        <a href="#calculator" data-i18n="nav_calc">Calculator</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer_col_dl">Release &amp; Support</h4>
+        <a href="#" data-download-trigger data-i18n="nav_download">Download APK</a>
+        <a href="https://github.com/tecweeofficial/scrap-part-list/releases/tag/scrap-part-list" target="_blank" rel="noopener noreferrer">GitHub Release (v0.0.0.1)</a>
+        <a href="https://github.com/tecweeofficial/scrap-part-list" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="#download" data-i18n="footer_top">Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Download Status Modal -->
+  <div id="downloadModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">&times;</button>
+      <h3 id="modalTitle">Starting Download...</h3>
+      <p id="modalMessage"></p>
+      <div class="modal-actions">
+        <a id="modalFallbackLink" href="https://github.com/tecweeofficial/scrap-part-list/releases/tag/scrap-part-list" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Open GitHub Release
+        </a>
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteToast" class="site-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
