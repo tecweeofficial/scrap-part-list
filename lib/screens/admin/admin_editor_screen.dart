@@ -295,11 +295,11 @@ class _AdminEditorScreenState extends State<AdminEditorScreen> {
                                       borderRadius: BorderRadius.circular(6),
                                     ),
                                     child: Text(
-                                      '#${index + 1}',
+                                      '${index + 1}.',
                                       style: const TextStyle(
                                         color: Colors.white,
                                         fontWeight: FontWeight.bold,
-                                        fontSize: 12,
+                                        fontSize: 13,
                                       ),
                                     ),
                                   ),

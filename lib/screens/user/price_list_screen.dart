@@ -278,10 +278,10 @@ class _PriceListScreenState extends State<PriceListScreen> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      '#${index + 1}',
+                                      '${index + 1}.',
                                       style: const TextStyle(
                                         fontWeight: FontWeight.bold,
-                                        fontSize: 13,
+                                        fontSize: 14,
                                         color: Color(0xFF1E3A8A),
                                       ),
                                     ),
