@@ -5,6 +5,7 @@ class PriceItem {
   final double price;
   final String unit;
   final String? imageUrl;
+  final String? specification;
 
   PriceItem({
     required this.id,
@@ -13,6 +14,7 @@ class PriceItem {
     required this.price,
     required this.unit,
     this.imageUrl,
+    this.specification,
   });
 
   factory PriceItem.fromMap(Map<String, dynamic> map) {
@@ -23,6 +25,7 @@ class PriceItem {
       price: (map['price'] is num) ? (map['price'] as num).toDouble() : 0.0,
       unit: map['unit']?.toString() ?? 'kg',
       imageUrl: map['imageUrl']?.toString(),
+      specification: map['specification']?.toString(),
     );
   }
 
@@ -34,6 +37,7 @@ class PriceItem {
       'price': price,
       'unit': unit,
       if (imageUrl != null) 'imageUrl': imageUrl,
+      if (specification != null) 'specification': specification,
     };
   }
 
@@ -44,6 +48,7 @@ class PriceItem {
     double? price,
     String? unit,
     String? imageUrl,
+    String? specification,
   }) {
     return PriceItem(
       id: id ?? this.id,
@@ -52,6 +57,7 @@ class PriceItem {
       price: price ?? this.price,
       unit: unit ?? this.unit,
       imageUrl: imageUrl ?? this.imageUrl,
+      specification: specification ?? this.specification,
     );
   }
 }

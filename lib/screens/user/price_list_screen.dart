@@ -96,7 +96,9 @@ class _PriceListScreenState extends State<PriceListScreen> {
 
   List<PriceItem> get _filteredItems {
     return _items.where((item) {
-      final matchesSearch = item.name.toLowerCase().contains(_searchQuery.toLowerCase());
+      final query = _searchQuery.toLowerCase();
+      final matchesSearch = item.name.toLowerCase().contains(query) ||
+          (item.specification != null && item.specification!.toLowerCase().contains(query));
       final matchesCategory = _selectedCategory == 'All' || item.category == _selectedCategory;
       return matchesSearch && matchesCategory;
     }).toList();
@@ -203,7 +205,7 @@ class _PriceListScreenState extends State<PriceListScreen> {
                   padding: const EdgeInsets.all(12.0),
                   child: TextField(
                     decoration: InputDecoration(
-                      hintText: 'Search scrap item...',
+                      hintText: 'Search scrap item or spec...',
                       prefixIcon: const Icon(Icons.search),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
@@ -321,12 +323,26 @@ class _PriceListScreenState extends State<PriceListScreen> {
                                     fontSize: 16,
                                   ),
                                 ),
-                                subtitle: Text(
-                                  item.category,
-                                  style: TextStyle(
-                                    color: Colors.grey.shade600,
-                                    fontSize: 12,
-                                  ),
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      item.category,
+                                      style: TextStyle(
+                                        color: Colors.grey.shade600,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                    if (item.specification != null && item.specification!.isNotEmpty)
+                                      Text(
+                                        item.specification!,
+                                        style: TextStyle(
+                                          color: Colors.blue.shade800,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                  ],
                                 ),
                                 trailing: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
