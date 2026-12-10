@@ -5,6 +5,7 @@ import '../../models/user_document.dart';
 import '../../services/cache_service.dart';
 import '../../services/price_repository.dart';
 import '../../services/slot_policy.dart';
+import '../../services/app_version_service.dart';
 import 'inactive_screen.dart';
 import 'profile_screen.dart';
 
@@ -62,6 +63,7 @@ class _PriceListScreenState extends State<PriceListScreen> {
         _statusMessage = res.errorMessage;
         _isLoading = false;
       });
+      AppVersionService.checkForUpdates(context);
     }
   }
 
