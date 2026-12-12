@@ -2,7 +2,7 @@
     package="com.scrap.price_app">
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Scrap Price App"
+        android:label="Daily Scrap Price"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

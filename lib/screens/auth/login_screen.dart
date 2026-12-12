@@ -126,7 +126,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 12),
                     const Text(
-                      'Scrap Price App',
+                      'Daily Scrap Price',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 24,
